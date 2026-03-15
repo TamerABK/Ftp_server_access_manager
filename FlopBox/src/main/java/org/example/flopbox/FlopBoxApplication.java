@@ -1,0 +1,13 @@
+package org.example.flopbox;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FlopBoxApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(FlopBoxApplication.class, args);
+    }
+
+}
