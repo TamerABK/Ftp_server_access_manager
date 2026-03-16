@@ -5,6 +5,8 @@ import org.example.flopbox.folders.FolderService;
 import org.example.flopbox.folders.LogInDetails;
 import org.example.flopbox.servers.Server;
 import org.example.flopbox.servers.ServerService;
+import org.example.flopbox.services.RequestInfo;
+import org.example.flopbox.services.ResolveResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -16,6 +18,8 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 
 import java.io.InputStream;
 import java.io.OutputStream;
+
+import static org.example.flopbox.services.ResolveResult.resolveRequest;
 
 @RestController
 @RequestMapping("/servers/{alias}/files")
@@ -33,17 +37,11 @@ public class FileController {
                                                          HttpServletRequest request,
                                                          @RequestBody LogInDetails logInDetails) throws Exception {
 
-        String pathWithinHandler = (String) request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE);
-        String bestMatchPattern = (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
-        String relativePath = new AntPathMatcher().extractPathWithinPattern(bestMatchPattern, pathWithinHandler);
+        ResolveResult rr = resolveRequest(alias, request, serverService);
+        if (rr.getErrorResponse() != null) return ResponseEntity.status(rr.getErrorResponse().getStatusCode()).body(null);
+        RequestInfo info = rr.getInfo();
 
-        String filePath = relativePath.isEmpty() ? "/" : relativePath;
-        Server server = serverService.getServerByAlias(alias);
-        if (server == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        File fr = fileService.getFile(server, logInDetails, filePath);
+        File fr = fileService.getFile(info.getServer(), logInDetails, info.getFolderPath());
         if (fr == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
