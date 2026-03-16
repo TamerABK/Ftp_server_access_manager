@@ -3,6 +3,7 @@ package org.example.flopbox.servers;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,9 +24,13 @@ public class ServerService {
         return this.servers;
     }
 
-    public void deleteServer(String alias) {
+    public void deleteByAlias(String alias) {
         servers.removeIf(s -> s.getAlias().equals(alias));
     }
+    public void deleteByAddress(String address){
+        servers.removeIf(s -> s.getAddressString().equals(address));
+    }
+
 
     public Server getServerByAlias(String alias) {
         if (alias == null) return null;
@@ -40,11 +45,11 @@ public class ServerService {
     @Override
     public String toString() {
         StringBuilder sb=new StringBuilder();
-        sb.append("[\n");
+        sb.append("{\n\t'servers':\n\t[\n");
         for(Server s:servers) {
-            sb.append(s.toString()).append(",\n");
+            sb.append("\t\t").append(s.toString()).append(",\n");
         }
-        sb.append("]");
+        sb.append("\t]\n}");
         return sb.toString();
     }
 

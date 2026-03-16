@@ -11,7 +11,7 @@ public class ServerController {
         @Autowired
         private ServerService serverService;
 
-        @PostMapping("/add")
+        @PostMapping("/")
         public void addServer(@RequestBody Server server) {
             try {
                 serverService.addServer(server);
@@ -27,15 +27,16 @@ public class ServerController {
         }
 
 
-        @PutMapping("/update")
+        @PutMapping("/")
         public void updateServer(@RequestBody Server server) {
-            serverService.deleteServer(server.getAlias());
+            serverService.deleteByAddress(server.getAlias());
+            serverService.deleteByAddress(server.getAddressString());
             serverService.addServer(server);
         }
 
-        @DeleteMapping("/delete")
-        public void deleteServer(@RequestBody String alias) {
-            serverService.deleteServer(alias);
+        @DeleteMapping("/{alias}")
+        public void deleteServer(@PathVariable String alias) {
+            serverService.deleteByAlias(alias);
         }
 
 }

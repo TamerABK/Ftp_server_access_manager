@@ -43,7 +43,7 @@ public class FolderService {
         try {
             boolean ok = SocketProvider.sendCommand(controlSocket, "MKD " + path);
             if (!ok) {
-                throw new Exception("MKD command rejected by server: " + server.getAlias());
+                return false;
             } else {
                 return true;
             }
@@ -53,12 +53,27 @@ public class FolderService {
         }
     }
 
+    public boolean renameFolder(Server server, LogInDetails logInDetails, String oldPath, String newPath) throws Exception {
+        requestSocket(server, logInDetails);
+        try {
+            boolean rnfrOk = SocketProvider.sendCommand(controlSocket, "RNFR " + oldPath);
+            if (!rnfrOk) {
+                return false;
+            }
+            return SocketProvider.sendCommand(controlSocket, "RNTO " + newPath);
+        } finally {
+            safeClose(controlSocket);
+            safeClose(dataSocket);
+        }
+    }
+
+
     public boolean deleteFolder(Server server, LogInDetails logInDetails, String path) throws Exception {
         requestSocket(server, logInDetails);
         try {
             boolean ok = SocketProvider.sendCommand(controlSocket, "RMD " + path);
             if (!ok) {
-                throw new Exception("RMD command rejected by server: " + server.getAlias());
+                return false;
             } else {
                 return true;
             }
@@ -87,17 +102,17 @@ public class FolderService {
 
     private String listToString(String listResponse) {
         StringBuilder sb = new StringBuilder();
-        sb.append("[");
+        sb.append("{\n\t'content':\n\t[\n");
         String[] lines = listResponse.split("\\r?\\n");
         boolean first = true;
         for (String line : lines) {
             line = line.trim();
             if (line.isEmpty()) continue;
             if (!first) sb.append(",");
-            sb.append("{\"raw\":\"").append(escapeJson(line)).append("\"}");
+            sb.append("\t\t{\"raw\":\"").append(escapeJson(line)).append("\"}\n");
             first = false;
         }
-        sb.append("]");
+        sb.append("\t]\n}");
         return sb.toString();
     }
 

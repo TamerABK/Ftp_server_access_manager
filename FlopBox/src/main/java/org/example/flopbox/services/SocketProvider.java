@@ -80,6 +80,31 @@ public class SocketProvider {
         return responseCode >= 100 && responseCode < 300;
     }
 
+    public static String sendCommandWithResponse(Socket controlSocket, String command) throws Exception {
+        var out = controlSocket.getOutputStream();
+        var in = controlSocket.getInputStream();
+
+        out.write((command + "\r\n").getBytes(StandardCharsets.UTF_8));
+        out.flush();
+
+        String responseLine = readResponseLine(in);
+        System.out.println(responseLine);
+        return responseLine;
+    }
+
+
+    public static InputStream getFileInputStream(Socket controlSocket,Socket dataSocket,  String filePath) throws Exception {
+        if (!sendCommand(controlSocket, "TYPE I")) {
+            throw new Exception("Failed to set binary mode");
+        }
+
+        if (!sendCommand(controlSocket, "RETR " + filePath)) {
+            dataSocket.close();
+            return null;
+        }
+        return dataSocket.getInputStream();
+    }
+
     private static String readResponseLine(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
         int b;
