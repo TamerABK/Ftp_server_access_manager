@@ -1,6 +1,6 @@
-package org.example.flopbox.services.connection;
+package org.example.flopbox.helpers;
 
-import org.example.flopbox.services.SocketProvider;
+import org.example.flopbox.helpers.SocketProvider;
 import org.junit.jupiter.api.Test;
 
 import java.net.InetAddress;

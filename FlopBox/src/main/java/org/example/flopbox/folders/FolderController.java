@@ -1,21 +1,18 @@
 package org.example.flopbox.folders;
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.example.flopbox.servers.Server;
 import org.example.flopbox.servers.ServerService;
-import org.example.flopbox.services.RequestInfo;
-import org.example.flopbox.services.ResolveResult;
+import org.example.flopbox.helpers.RequestInfo;
+import org.example.flopbox.helpers.ResolveResult;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.AntPathMatcher;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.HandlerMapping;
 
 import java.nio.file.Path;
 
-import static org.example.flopbox.services.ResolveResult.resolveRequest;
+import static org.example.flopbox.helpers.ResolveResult.resolveRequest;
 
 @RestController
 @RequestMapping("/servers/{alias}/folders")
@@ -107,7 +104,7 @@ public class FolderController {
 
 
 
-    private static @NonNull String getNewFolderPath(String folderPath, String extra) {
+    public static @NonNull String getNewFolderPath(String folderPath, String extra) {
         Path currentPath = folderPath.startsWith("/") ? Path.of(folderPath) : Path.of("/" + folderPath);
         Path parent = currentPath.getParent();
 

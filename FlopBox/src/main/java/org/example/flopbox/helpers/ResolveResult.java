@@ -1,4 +1,4 @@
-package org.example.flopbox.services;
+package org.example.flopbox.helpers;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.flopbox.servers.Server;

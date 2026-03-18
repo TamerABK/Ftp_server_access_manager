@@ -6,7 +6,7 @@ import java.util.Optional;
 public class File {
 
     private final InputStream inputStream;
-    private final long contentLength; // -1 if unknown
+    private final long contentLength;
     private final String filename;
     private final Optional<String> contentType;
 

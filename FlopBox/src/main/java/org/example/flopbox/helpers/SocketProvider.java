@@ -1,4 +1,4 @@
-package org.example.flopbox.services;
+package org.example.flopbox.helpers;
 
 import java.io.IOException;
 import java.io.InputStream;
