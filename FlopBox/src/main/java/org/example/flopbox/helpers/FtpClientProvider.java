@@ -3,23 +3,21 @@ package org.example.flopbox.helpers;
 
 import org.apache.commons.net.ftp.FTP;
 import org.apache.commons.net.ftp.FTPClient;
-import org.apache.commons.net.ftp.FTPFile;
-import org.example.flopbox.folders.LogInDetails;
-import org.example.flopbox.servers.Server;
+import org.example.flopbox.models.LogInDetails;
+import org.example.flopbox.models.Server;
 
 import java.net.InetAddress;
-import java.util.StringJoiner;
 
 
 public class FtpClientProvider {
 
 
 
-    public FTPClient connectAndLogin(Server server, LogInDetails login) throws Exception {
+    public FTPClient connectAndLogin(Server server) throws Exception {
         FTPClient ftp = new FTPClient();
         InetAddress addr = server.getAddress();
         ftp.connect(addr.getHostAddress(), server.getPort());
-        if (!ftp.isConnected() || !ftp.login(login.getUsername(), login.getPassword())) {
+        if (!ftp.isConnected() || !ftp.login(server.getUsername(), server.getPassword())) {
             try { ftp.disconnect(); } catch (Exception ignore) {}
             throw new Exception("FTP connect/login failed for: " + server.getAlias());
         }

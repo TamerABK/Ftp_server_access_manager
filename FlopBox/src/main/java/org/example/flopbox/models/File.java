@@ -1,4 +1,4 @@
-package org.example.flopbox.files;
+package org.example.flopbox.models;
 
 import java.io.InputStream;
 import java.util.Optional;
